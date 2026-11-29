@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Ujian Bahasa Arab Kelas 4 SD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka/Nunito untuk UI ramah anak, Amiri & Noto Naskh Arabic untuk tulisan Arab berharakat jelas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        arabic: ['Noto Naskh Arabic', 'Amiri', 'serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        emerald: {
+                            50: '#ecfdf5',
+                            500: '#10b981',
+                            600: '#059669',
+                        },
+                        amber: {
+                            50: '#fffbeb',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styling tambahan khusus tipografi Arab agar harakat tidak terpotong dan sangat terbaca anak SD */
+        .arab-text {
+            font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+            direction: rtl;
+            unicode-bidi: isolate;
+            line-height: 2.1;
+            letter-spacing: 0.01em;
+        }
+        .arab-inline {
+            font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+            direction: rtl;
+            unicode-bidi: isolate;
+            font-size: 1.35em;
+            line-height: 1.8;
+            padding: 0 3px;
+            display: inline-block;
+        }
+        .arab-option {
+            font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+            direction: rtl;
+            unicode-bidi: isolate;
+            font-size: 1.55rem;
+            line-height: 2.1;
+        }
+        .arab-question-box {
+            font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+            direction: rtl;
+            unicode-bidi: isolate;
+            font-size: 1.85rem;
+            line-height: 2.25;
+        }
+        @media (max-width: 640px) {
+            .arab-question-box {
+                font-size: 1.55rem;
+                line-height: 2.15;
+            }
+            .arab-option {
+                font-size: 1.35rem;
+                line-height: 2.0;
+            }
+        }
+        /* Animasi halus */
+        @keyframes popIn {
+            0% { transform: scale(0.96); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s ease-out forwards;
+        }
+        /* Custom scrollbar untuk grid nomor soal */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-sky-50 via-indigo-50 to-emerald-50 min-h-screen text-slate-800 font-sans selection:bg-indigo-200">
+
+    <!-- Toast Notification untuk notifikasi copy link / pesan sistem -->
+    <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
+        <div class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-bold border border-slate-700">
+            <span id="toast-icon">✅</span>
+            <span id="toast-message">Pesan berhasil disalin!</span>
+        </div>
+    </div>
+
+    <!-- Container Utama -->
+    <div class="max-w-3xl mx-auto px-4 py-5 sm:py-8">
+
+        <!-- Header Ringkas -->
+        <header class="flex items-center justify-between mb-5 bg-white/80 backdrop-blur-md px-4 py-3 rounded-2xl shadow-sm border border-indigo-100">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 to-sky-500 text-white flex items-center justify-center text-2xl shadow-md">
+                    🕌
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg text-slate-900 leading-tight">Bahasa Arab Kelas 4 SD</h1>
+                    <p class="text-xs text-slate-500 font-semibold">Bank Soal & Pembahasan Lengkap</p>
+                </div>
+            </div>
+            <button onclick="shareQuiz()" class="bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                <span>Bagikan</span>
+            </button>
+        </header>
+
+        <!-- ==================== LAYAR 1: HOME / MULAI ==================== -->
+        <main id="screen-start" class="bg-white rounded-3xl shadow-lg border border-indigo-100 p-6 sm:p-8 animate-pop">
+            <div class="text-center mb-6">
+                <span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-extrabold px-3.5 py-1.5 rounded-full mb-3 tracking-wide uppercase">
+                    Siap Ujian Esok Hari! 🌟
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
+                    Latihan Ujian Bahasa Arab Kelas 4 SD
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+                    Berisi <strong class="text-indigo-600">50 soal pilihan ganda</strong> yang disusun berurutan dari level paling mudah hingga soal cerita & analisis, lengkap dengan pembahasan!
+                </p>
+            </div>
+
+            <!-- Ringkasan Kisi-kisi -->
+            <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 mb-6 border border-slate-200/80">
+                <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                    <span>📋</span> Materi Kisi-Kisi Ujian:
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                    <div class="bg-white p-2.5 rounded-xl border border-slate-100 flex items-center gap-2.5 shadow-2xs">
+                        <span class="text-lg">🚲</span>
+                        <div>
+                            <p class="font-bold text-slate-800">Alat Transportasi</p>
+                            <p class="text-xs text-slate-500 arab-text text-right">الدَّرَّاجَةُ، السَّيَّارَةُ، حَافِلَةٌ، قِطَارٌ</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-slate-100 flex items-center gap-2.5 shadow-2xs">
+                        <span class="text-lg">⚽</span>
+                        <div>
+                            <p class="font-bold text-slate-800">Kosakata Olahraga</p>
+                            <p class="text-xs text-slate-500 arab-text text-right">كُرَةُ الْقَدَمِ، السِّبَاحَةُ، الرِّيشَةِ</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-slate-100 flex items-center gap-2.5 shadow-2xs">
+                        <span class="text-lg">👤</span>
+                        <div>
+                            <p class="font-bold text-slate-800">Penggunaan Dhomir</p>
+                            <p class="text-xs text-slate-500 arab-text text-right">هُوَ، هِيَ، أَنَا، أَنْتَ، أَنْتِ</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-slate-100 flex items-center gap-2.5 shadow-2xs">
+                        <span class="text-lg">⏳</span>
+                        <div>
+                            <p class="font-bold text-slate-800">Fi'il Madhi & Mudhori'</p>
+                            <p class="text-xs text-slate-500">Lampau vs Sekarang + <span class="arab-inline text-sm">مَاذَا تَرْكَبُ؟</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Input Nama & Pilihan Mode -->
+            <div class="space-y-4 mb-7">
+                <div>
+                    <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1.5">
+                        Nama Siswa (Opsional)
+                    </label>
+                    <input type="text" id="student-name" placeholder="Contoh: Ahmad / Aisyah..." 
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition font-semibold text-slate-800 bg-slate-50/50 focus:bg-white">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">
+                        Pilih Paket Latihan:
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="mode-selector">
+                        <button type="button" onclick="selectMode('all')" data-mode="all"
+                            class="mode-btn text-left p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 transition flex items-start gap-3">
+                            <span class="text-xl mt-0.5">🏆</span>
+                            <div>
+                                <div class="font-extrabold text-indigo-900 text-sm">Semua 50 Soal (Lengkap)</div>
+                                <div class="text-xs text-indigo-700">Urut dari Mudah → Menengah → Sulit</div>
+                            </div>
+                        </button>
+                        <button type="button" onclick="selectMode('easy')" data-mode="easy"
+                            class="mode-btn text-left p-3.5 rounded-2xl border-2 border-slate-200 hover:border-emerald-400 bg-white transition flex items-start gap-3">
+                            <span class="text-xl mt-0.5">🌱</span>
+                            <div>
+                                <div class="font-extrabold text-slate-800 text-sm">Bagian 1: Level Mudah (1–15)</div>
+                                <div class="text-xs text-slate-500">Kosakata Dasar & Pengertian</div>
+                            </div>
+                        </button>
+                        <button type="button" onclick="selectMode('medium')" data-mode="medium"
+                            class="mode-btn text-left p-3.5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 bg-white transition flex items-start gap-3">
+                            <span class="text-xl mt-0.5">🚀</span>
+                            <div>
+                                <div class="font-extrabold text-slate-800 text-sm">Bagian 2: Menengah (16–35)</div>
+                                <div class="text-xs text-slate-500">Dhomir + Fi'il & مَاذَا تَرْكَبُ؟</div>
+                            </div>
+                        </button>
+                        <button type="button" onclick="selectMode('hard')" data-mode="hard"
+                            class="mode-btn text-left p-3.5 rounded-2xl border-2 border-slate-200 hover:border-rose-400 bg-white transition flex items-start gap-3">
+                            <span class="text-xl mt-0.5">🧠</span>
+                            <div>
+                                <div class="font-extrabold text-slate-800 text-sm">Bagian 3: Level Sulit (36–50)</div>
+                                <div class="text-xs text-slate-500">Susun Kata Acak, Ubah Kalimat & Cerita</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Mulai -->
+            <button onclick="startQuiz()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 active:scale-[0.99] text-white font-extrabold text-lg shadow-lg shadow-indigo-500/25 transition flex items-center justify-center gap-2">
+                <span>Mulai Belajar Sekarang</span>
+                <span class="text-xl">🚀</span>
+            </button>
+        </main>
+
+        <!-- ==================== LAYAR 2: KUIS INTERAKTIF ==================== -->
+        <section id="screen-quiz" class="hidden space-y-4">
+            <!-- Top Bar Status & Progress -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-indigo-100">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span id="q-counter" class="bg-indigo-600 text-white font-extrabold text-xs sm:text-sm px-3 py-1 rounded-xl">
+                            Soal 1 / 50
+                        </span>
+                        <span id="q-level-badge" class="bg-emerald-100 text-emerald-700 font-extrabold text-xs px-2.5 py-1 rounded-xl">
+                            Mudah
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs sm:text-sm font-bold text-slate-600 bg-slate-100 px-3 py-1 rounded-xl">
+                            Skor: <strong id="live-score" class="text-indigo-600">0</strong>
+                        </span>
+                        <button onclick="toggleNavModal()" class="text-xs sm:text-sm font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1 rounded-xl border border-indigo-200 transition flex items-center gap-1">
+                            <span>🔢 Daftar Soal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mb-2">
+                    <div id="progress-bar" class="bg-gradient-to-r from-indigo-500 to-emerald-500 h-full rounded-full transition-all duration-300" style="width: 2%"></div>
+                </div>
+
+                <!-- Topik Kisi-Kisi -->
+                <div class="flex items-center justify-between text-xs text-slate-500 font-semibold">
+                    <span id="q-topic">📚 Topik: Alat Transportasi</span>
+                    <span id="q-answered-count">Terjawab: 0/50</span>
+                </div>
+            </div>
+
+            <!-- Kartu Soal -->
+            <div id="question-card" class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border border-indigo-100 animate-pop">
+                <!-- Teks Bacaan / Cerita (Jika ada untuk soal cerita) -->
+                <div id="passage-box" class="hidden mb-4 p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
+                    <div class="text-xs font-extrabold text-amber-800 uppercase tracking-wider mb-1">📖 Bacalah teks berikut dengan teliti:</div>
+                    <p id="passage-text" class="arab-question-box text-right text-slate-900 font-medium"></p>
+                </div>
+
+                <!-- Pertanyaan Utama -->
+                <div class="mb-6">
+                    <p id="question-indo" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed mb-2"></p>
+                    <div id="question-arab-wrap" class="hidden bg-slate-50 border border-slate-200/80 rounded-2xl p-4 mt-3 text-center">
+                        <p id="question-arab" class="arab-question-box text-slate-900 font-bold"></p>
+                    </div>
+                </div>
+
+                <!-- Pilihan Jawaban A, B, C, D -->
+                <div id="options-container" class="grid grid-cols-1 gap-3">
+                    <!-- Diisi lewat JS -->
+                </div>
+
+                <!-- Kotak Pembahasan / Umpan Balik Langsung -->
+                <div id="feedback-box" class="hidden mt-6 rounded-2xl p-4 sm:p-5 border-2 transition-all">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="text-2xl mt-0.5">🎉</div>
+                        <div class="flex-1">
+                            <h4 id="feedback-title" class="font-extrabold text-base mb-1">Hebat! Jawabanmu Benar!</h4>
+                            <p id="feedback-explanation" class="text-sm text-slate-700 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigasi Bawah -->
+            <div class="flex items-center justify-between gap-3 pt-1">
+                <button id="btn-prev" onclick="prevQuestion()" class="px-5 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm sm:text-base border border-slate-200 shadow-sm disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-2">
+                    <span>⬅️</span>
+                    <span>Sebelumnya</span>
+                </button>
+
+                <button id="btn-finish-early" onclick="confirmFinish()" class="hidden sm:inline-flex px-4 py-3.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-sm transition">
+                    Selesai & Lihat Nilai
+                </button>
+
+                <button id="btn-next" onclick="nextQuestion()" class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-extrabold text-sm sm:text-base shadow-md shadow-indigo-500/20 transition flex items-center gap-2">
+                    <span id="btn-next-text">Selanjutnya</span>
+                    <span>➡️</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== LAYAR 3: HASIL & EVALUASI ==================== -->
+        <section id="screen-result" class="hidden bg-white rounded-3xl shadow-lg border border-indigo-100 p-6 sm:p-8 animate-pop">
+            <div class="text-center mb-6">
+                <div id="result-emoji" class="text-5xl sm:text-6xl mb-3">🏆</div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">
+                    Alhamdulillah, Latihan Selesai!
+                </h2>
+                <p id="result-student-greeting" class="text-slate-600 font-semibold text-sm sm:text-base">
+                    Hasil latihan ujian Bahasa Arab Kelas 4 SD
+                </p>
+            </div>
+
+            <!-- Kartu Nilai Utama -->
+            <div class="bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-500 rounded-3xl p-6 text-white text-center shadow-lg mb-6">
+                <div class="text-xs font-extrabold uppercase tracking-widest text-indigo-100 mb-1">Nilai Akhir Kamu</div>
+                <div id="final-grade" class="text-5xl sm:text-6xl font-black mb-2">100</div>
+                <div id="result-predicate" class="inline-block bg-white/20 backdrop-blur-xs px-4 py-1 rounded-full text-sm font-bold mb-4">
+                    Mumtaz! Sangat Siap Ujian! 🌟
+                </div>
+                <div class="grid grid-cols-3 gap-2 pt-4 border-t border-white/20 text-center">
+                    <div>
+                        <div class="text-xs text-indigo-100">Total Soal</div>
+                        <div id="res-total" class="text-lg font-extrabold">50</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-emerald-200">Benar ✅</div>
+                        <div id="res-correct" class="text-lg font-extrabold">0</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-rose-200">Salah ❌</div>
+                        <div id="res-wrong" class="text-lg font-extrabold">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analisis Per Topik Kisi-kisi -->
+            <div class="mb-7">
+                <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider mb-3 flex items-center gap-2">
+                    <span>📊</span> Rincian Penguasaan Materi Kisi-Kisi:
+                </h3>
+                <div id="topic-breakdown" class="space-y-3">
+                    <!-- Diisi lewat JS -->
+                </div>
+            </div>
+
+            <!-- Tombol Aksi Akhir -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="reviewAnswers()" class="py-3.5 px-5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-sm sm:text-base border border-indigo-200 transition flex items-center justify-center gap-2">
+                    <span>🔍</span>
+                    <span>Cek Ulang Pembahasan</span>
+                </button>
+                <button onclick="shareResult()" class="py-3.5 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm sm:text-base shadow-md shadow-emerald-500/20 transition flex items-center justify-center gap-2">
+                    <span>📲</span>
+                    <span>Bagikan ke Teman / WA</span>
+                </button>
+                <button onclick="resetToHome()" class="sm:col-span-2 py-3.5 px-5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-extrabold text-sm sm:text-base transition flex items-center justify-center gap-2">
+                    <span>🔄</span>
+                    <span>Ulangi Kuis / Pilih Paket Lain</span>
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ==================== MODAL NAVIGASI NOMOR SOAL ==================== -->
+    <div id="nav-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl animate-pop max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="font-extrabold text-lg text-slate-900">Peta Nomor Soal</h3>
+                <button onclick="toggleNavModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-600">✕</button>
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs font-bold my-3">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Benar</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> Salah</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-indigo-600 inline-block"></span> Sedang Dibuka</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-200 inline-block"></span> Belum Dijawab</span>
+            </div>
+            <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-8 gap-2 overflow-y-auto p-1 my-1">
+                <!-- Nomor soal di-render di sini -->
+            </div>
+            <div class="pt-3 border-t border-slate-100 mt-2 flex justify-between items-center">
+                <button onclick="toggleNavModal(); confirmFinish();" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm">
+                    Selesaikan Kuis
+                </button>
+                <button onclick="toggleNavModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KONFIRMASI SELESAI (PENGGANTI CONFIRM) ==================== -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-pop text-center">
+            <div class="text-4xl mb-3">📝</div>
+            <h3 class="font-extrabold text-xl text-slate-900 mb-2">Selesaikan Latihan?</h3>
+            <p id="confirm-text" class="text-sm text-slate-600 mb-5">
+                Kamu masih memiliki beberapa soal yang belum dijawab. Yakin ingin melihat nilai akhir sekarang?
+            </p>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="closeConfirmModal()" class="py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+                    Lanjut Belajar
+                </button>
+                <button onclick="closeConfirmModal(); finishQuiz();" class="py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm">
+                    Ya, Lihat Nilai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================================
+        // BANK 50 SOAL BAHASA ARAB KELAS 4 SD (URUT DARI PALING MUDAH KE PALING SULIT)
+        // ============================================================================
+        const ALL_QUESTIONS = [
+            // ================= BAGIAN 1: LEVEL MUDAH (SOAL 1 - 15) =================
+            {
+                id: 1,
+                level: "Mudah",
+                topic: "Alat Transportasi",
+                indo: "Apa arti dari kosakata alat transportasi di bawah ini?",
+                arab: "السَّيَّارَةُ",
+                options: [
+                    { text: "Sepeda", isArab: false },
+                    { text: "Mobil", isArab: false },
+                    { text: "Kereta api", isArab: false },
+                    { text: "Pesawat terbang", isArab: false }
+                ],
+                correct: 1,
+                explanation: "Kata <span class='arab-inline'>السَّيَّارَةُ</span> (as-sayyaaratu) artinya <strong>Mobil</strong>."
+            },
+            {
+                id: 2,
+                level: "Mudah",
+                topic: "Alat Transportasi",
+                indo: "Bahasa Arab dari kata <strong>\"Sepeda\"</strong> adalah ....",
+                arab: "",
+                options: [
+                    { text: "الدَّرَّاجَةُ", isArab: true },
+                    { text: "الْحَافِلَةُ", isArab: true },
+                    { text: "الْقِطَارُ", isArab: true },
+                    { text: "السَّفِينَةُ", isArab: true }
+                ],
+                correct: 0,
+                explanation: "<span class='arab-inline'>الدَّرَّاجَةُ</span> (ad-darraajatu) artinya Sepeda. Sedangkan <span class='arab-inline'>الْحَافِلَةُ</span> = Bus, <span class='arab-inline'>الْقِطَارُ</span> = Kereta api, dan <span class='arab-inline'>السَّفِينَةُ</span> = Kapal laut."
+            },
+            {
+                id: 3,
+                level: "Mudah",
+                topic: "Alat Transportasi",
+                indo: "Arti dari kata <span class='arab-inline'>حَافِلَةٌ</span> (haafilatun) adalah ....",
+                arab: "",
+                options: [
+                    { text: "Kapal laut", isArab: false },
+                    { text: "Sepeda motor", isArab: false },
+                    { text: "Bus", isArab: false },
+                    { text: "Kereta api", isArab: false }
+                ],
+                correct: 2,
+                explanation: "Kata <span class='arab-inline'>حَافِلَةٌ</span> (haafilatun) artinya <strong>Bus</strong>."
+            },
+            {
+                id: 4,
+                level: "Mudah",
+                topic: "Alat Transportasi",
+                indo: "Kendaraan yang berjalan di atas rel dalam bahasa Arab disebut ....",
+                arab: "",
+                options: [
+                    { text: "طَائِرَةٌ", isArab: true },
+                    { text: "قِطَارٌ", isArab: true },
+                    { text: "سَيَّارَةٌ", isArab: true },
+                    { text: "دَرَّاجَةٌ", isArab: true }
+                ],
+                correct: 1,
+                explanation: "Kendaraan yang berjalan di rel adalah kereta api, bahasa Arabnya <span class='arab-inline'>قِطَارٌ</span> (qithaarun)."
+            },
+            {
+                id: 5,
+                level: "Mudah",
+                topic: "Alat Transportasi",
+                indo: "Perhatikan kata berikut! Arti dari kata tersebut adalah ....",
+                arab: "طَائِرَةٌ",
+                options: [
+                    { text: "Pesawat terbang", isArab: false },
+                    { text: "Kapal laut", isArab: false },
+                    { text: "Sepeda", isArab: false },
+                    { text: "Mobil", isArab: false }
+                ],
+                correct: 0,
+                explanation: "<span class='arab-inline'>طَائِرَةٌ</span> (thaa'iratun) artinya <strong>Pesawat terbang</strong>."
+            },
+            {
+                id: 6,
+                level: "Mudah",
+                topic: "Kosakata Olahraga",
+                indo: "Apa arti dari kosakata olahraga berikut ini?",
+                arab: "كُرَةُ الْقَدَمِ",
+                options: [
+                    { text: "Bola basket", isArab: false },
+                    { text: "Bola voli", isArab: false },
+                    { text: "Bulu tangkis", isArab: false },
+                    { text: "Sepak bola", isArab: false }
+                ],
+                correct: 3,
+                explanation: "<span class='arab-inline'>كُرَةُ الْقَدَمِ</span> (kuratul qadami) artinya <strong>Sepak bola</strong> (<span class='arab-inline'>قَدَمٌ</span> = kaki)."
+            },
+            {
+                id: 7,
+                level: "Mudah",
+                topic: "Kosakata Olahraga",
+                indo: "Bahasa Arab dari olahraga <strong>\"Renang\"</strong> adalah ....",
+                arab: "",
+                options: [
+                    { text: "الْجَرْيُ", isArab: true },
+                    { text: "السِّبَاحَةُ", isArab: true },
+                    { text: "كُرَةُ السَّلَّةِ", isArab: true },
+                    { text: "كُرَةُ الرِّيشَةِ", isArab: true }
+                ],
+                correct: 1,
+                explanation: "<span class='arab-inline'>السِّبَاحَةُ</span> (as-sibaahatu) artinya Renang. Sedangkan <span class='arab-inline'>الْجَرْيُ</span> artinya lari."
+            },
+            {
+                id: 8,
+                level: "Mudah",
+                topic: "Kosakata Olahraga",
+                indo: "Arti dari <span class='arab-inline'>كُرَةُ الرِّيشَةِ</span> adalah ....",
+                arab: "",
+                options: [
+                    { text: "Bulu tangkis", isArab: false },
+                    { text: "Tenis meja", isArab: false },
+                    { text: "Bola basket", isArab: false },
+                    { text: "Sepak bola", isArab: false }
+                ],
+                correct: 0,
+                explanation: "<span class='arab-inline'>كُرَةُ الرِّيشَةِ</span> (kuratur riisyati) artinya <strong>Bulu tangkis</strong> (<span class='arab-inline'>رِيشَةٌ</span> = bulu)."
+            },
+            {
+                id: 9,
+                level: "Mudah",
+                topic: "Kosakata Olahraga",
+                indo: "Bahasa Arab dari <strong>\"Bola Basket\"</strong> adalah ....",
+                arab: "",
+                options: [
+                    { text: "كُرَةُ الطَّائِرَةِ", isArab: true },
+                    { text: "كُرَةُ الطَّاوِلَةِ", isArab: true },
+                    { text: "كُرَةُ السَّلَّةِ", isArab: true },
+                    { text: "كُرَةُ الْقَدَمِ", isArab: true }
+                ],
+                correct: 2,
+                explanation: "<span class='arab-inline'>كُرَةُ السَّلَّةِ</span> (kuratus sallati) artinya Bola basket (<span class='arab-inline'>سَلَّةٌ</span> = keranjang)."
+            },
+            {
+                id: 10,
+                level: "Mudah",
+                topic: "Penggunaan Dhomir",
+                indo: "Kata ganti (dhomir) <span class='arab-inline'>هُوَ</span> artinya ....",
+                arab: "",
+                options: [
+                    { text: "Dia (perempuan)", isArab: false },
+                    { text: "Dia (laki-laki)", isArab: false },
+                    { text: "Kamu (laki-laki)", isArab: false },
+                    { text: "Saya", isArab: false }
+                ],
+                correct: 1,
+                explanation: "Dhomir <span class='arab-inline'>هُوَ</span> (huwa) digunakan untuk kata ganti orang ketiga tunggal laki-laki, artinya <strong>Dia (laki-laki)</strong>."
+            },
+            {
+                id: 11,
+                level: "Mudah",
+                topic: "Penggunaan Dhomir",
+                indo: "Jika kita ingin menyebut <strong>\"Kamu (perempuan)\"</strong> dalam bahasa Arab, maka dhomir yang tepat adalah ....",
+                arab: "",
+                options: [
+                    { text: "أَنْتَ", isArab: true },
+                    { text: "أَنْتِ", isArab: true },
+                    { text: "هِيَ", isArab: true },
+                    { text: "أَنَا", isArab: true }
+                ],
+                correct: 1,
+                explanation: "<span class='arab-inline'>أَنْتِ</span> (anti - berharakat kasrah di akhir) artinya <strong>Kamu (perempuan)</strong>. Kalau <span class='arab-inline'>أَنْتَ</span> (anta) artinya Kamu (laki-laki)."
+            },
+            {
+                id: 12,
+                level: "Mudah",
+                topic: "Penggunaan Dhomir",
+                indo: "Perhatikan dhomir berikut: <span class='arab-inline'>أَنَا</span>. Artinya adalah ....",
+                arab: "",
+                options: [
+                    { text: "Saya / Aku", isArab: false },
+                    { text: "Dia (perempuan)", isArab: false },
+                    { text: "Kamu (laki-laki)", isArab: false },
+                    { text: "Dia (laki-laki)", isArab: false }
+                ],
+                correct: 0,
+                explanation: "<span class='arab-inline'>أَنَا</span> (ana) artinya <strong>Saya / Aku</strong> (bisa dipakai oleh laki-laki maupun perempuan)."
+            },
+            {
+                id: 13,
+                level: "Mudah",
+                topic: "Fi'il Madhi & Mudhori'",
+                indo: "Kata kerja dalam bahasa Arab yang menunjukkan pekerjaan yang <strong>sudah dilakukan (lampau)</strong> disebut ....",
+                arab: "",
+                options: [
+                    { text: "Fi'il Mudhori'", isArab: false },
+                    { text: "Fi'il Madhi", isArab: false },
+                    { text: "Dhomir", isArab: false },
+                    { text: "Isim", isArab: false }
+                ],
+                correct: 1,
+                explanation: "<strong>Fi'il Madhi</strong> (<span class='arab-inline'>الْفِعْلُ الْمَاضِي</span>) adalah kata kerja bentuk lampau (pekerjaan yang sudah terjadi)."
+            },
+            {
+                id: 14,
+                level: "Mudah",
+                topic: "Fi'il Madhi & Mudhori'",
+                indo: "Kata kerja yang menunjukkan pekerjaan yang <strong>sedang atau akan dilakukan</strong> disebut ....",
+                arab: "",
+                options: [
+                    { text: "Fi'il Madhi", isArab: false },
+                    { text: "Fi'il Amar", isArab: false },
+                    { text: "Fi'il Mudhori'", isArab: false },
+                    { text: "Huruf Jar", isArab: false }
+                ],
+                correct: 2,
+                explanation: "<strong>Fi'il Mudhori'</strong> (<span class='arab-inline'>الْفِعْلُ الْمُضَارِعُ</span>) adalah kata kerja untuk waktu sekarang (sedang terjadi) atau akan datang."
+            },
+            {
+                id: 15,
+                level: "Mudah",
+                topic: "Tanya Jawab Transportasi",
+                indo: "Apa arti dari kalimat tanya di bawah ini?",
+                arab: "مَاذَا تَرْكَبُ؟",
+                options: [
+                    { text: "Ke mana kamu pergi?", isArab: false },
+                    { text: "Apa yang kamu kendarai / Kamu naik apa?", isArab: false },
+                    { text: "Di mana sepedamu?", isArab: false },
+                    { text: "Siapa yang naik mobil?", isArab: false }
+                ],
+                correct: 1,
+                explanation: "<span class='arab-inline'>مَاذَا تَرْكَبُ؟</span> (Maadzaa tarkabu?) artinya <strong>\"Apa yang kamu kendarai?\"</strong> atau <strong>\"Kamu naik apa?\"</strong>."
+            },
+
+            // ================= BAGIAN 2: LEVEL MENENGAH (SOAL 16 - 35) =================
+            {
+                id: 16,
+                level: "Menengah",
+                topic: "Penggunaan Dhomir",
+                indo: "Lengkapilah kalimat berikut dengan dhomir yang sesuai!",
+                arab: ".... تِلْمِيذَةٌ نَشِيطَةٌ",
+                options: [
+                    { text: "هُوَ", isArab: true },
+                    { text: "هِيَ", isArab: true },
+                    { text: "أَنْتَ", isArab: true },
+                    { text: "أَحْمَدُ", isArab: true }
+                ],
+                correct: 1,
+                explanation: "Kata <span class='arab-inline'>تِلْمِيذَةٌ</span> (murid perempuan) memiliki ta marbuthah (<span class='arab-inline'>ة</span>) yang menunjukkan perempuan. Jadi dhomir yang tepat adalah <span class='arab-inline'>هِيَ</span> (dia perempuan)."
+            },
+            {
+                id: 17,
+                level: "Menengah",
+                topic: "Penggunaan Dhomir",
+                indo: "Pilihlah dhomir yang tepat untuk melengkapi kalimat di bawah ini!",
+                arab: ".... تِلْمِيذٌ فِي الصَّفِّ الرَّابِعِ",
+                options: [
+                    { text: "هِيَ", isArab: true },
+                    { text: "أَنْتِ", isArab: true },
+                    { text: "أَنْتَ", isArab: true },
+                    { text: "فَاطِمَةُ", isArab: true }
+                ],
+                correct: 2,
+                explanation: "Kata <span class='arab-inline'>تِلْمِيذٌ</span> adalah murid laki-laki, sehingga kata ganti yang cocok adalah <span class='arab-inline'>أَنْتَ</span> (kamu laki-laki)."
+            },
+            {
+                id: 18,
+                level: "Menengah",
+                topic: "Fi'il Madhi & Mudhori'",
+                indo: "Manakah di bawah ini yang termasuk contoh <strong>Fi'il Madhi</strong> (kata kerja lampau)?",
+                arab: "",
+                options: [
+                    { text: "يَذْهَبُ", isArab: true },
+                    { text: "تَرْكَبُ", isArab: true },
+                    { text: "ذَهَبَ", isArab: true },
+                    { text: "أَلْعَبُ", isArab: true }
+                ],
+                correct: 2,
+                explanation: "<span class='arab-inline'>ذَهَبَ</span> (telah pergi) adalah Fi'il Madhi. Sedangkan <span class='arab-inline'>يَذْهَبُ، تَرْكَبُ، أَلْعَبُ</span> semuanya diawali huruf mudhoro'ah (<span class='arab-inline'>ي، ت، أ</span>) sehingga merupakan Fi'il Mudhori'."
+            },
+            {
+                id: 19,
+                level: "Menengah",
+                topic: "Fi'il Madhi & Mudhori'",
+                indo: "Manakah di bawah ini yang termasuk contoh <strong>Fi'il Mudhori'</strong> (sedang/akan dilakukan)?",
+                arab: "",
+                options: [
+                    { text: "رَكِبَ", isArab: true },
+                    { text: "لَعِبَتْ", isArab: true },
+                    { text: "ذَهَبْتُ", isArab: true },
+                    { text: "يَرْكَبُ", isArab: true }
+                ],
+                correct: 3,
+                explanation: "<span class='arab-inline'>يَرْكَبُ</span> (sedang/akan naik) adalah Fi'il Mudhori' karena diawali huruf <span class='arab-inline'>يـ</span> dan berharakat dhommah di akhir."
+            },
+            {
+                id: 20,
+                level: "Menengah",
+                topic: "Fi'il Madhi & Mudhori'",
+                indo: "Huruf-huruf yang menjadi ciri awal <strong>Fi'il Mudhori'</strong> (huruf mudhoro'ah) adalah ....",
+                arab: "",
+                options: [
+                    { text: "أ - ن - ي - ت", isArab: true },
+                    { text: "ب - ت - ث - ج", isArab: true },
+                    { text: "م - ن - و - ي", isArab: true },
+                    { text: "ا - ل - م - ر", isArab: true }
+                ],
+                correct: 0,
+                explanation: "Huruf mudhoro'ah di awal Fi'il Mudhori' disingkat menjadi <strong>أَنَيْتُ</strong> yaitu huruf <span class='arab-inline'>أ ، ن ، ي ، ت</span>."
+            },
+            {
+                id: 21,
+                level: "Menengah",
+                topic: "Fi'il Madhi & Mudhori'",
+                indo: "Pasangan dhomir dan fi'il mudhori' yang benar untuk melengkapi kalimat berikut adalah ....",
+                arab: "أَنَا .... الْحَافِلَةَ إِلَى الْمَدْرَسَةِ",
+                options: [
+                    { text: "يَرْكَبُ", isArab: true },
+                    { text: "تَرْكَبُ", isArab: true },
+                    { text: "أَرْكَبُ", isArab: true },
+                    { text: "نَرْكَبُ", isArab: true }
+                ],
+                correct: 2,
+                explanation: "Untuk dhomir <span class='arab-inline'>أَنَا</span> (saya), fi'il mudhori' selalu diawali huruf <span class='arab-inline'>أَ</span> (alif hamzah), yaitu <span class='arab-inline'>أَرْكَبُ</span> (saya naik/mengendarai)."
+            },
+            {
+                id: 22,
+                level: "Menengah",
+                topic: "Fi'il Madhi & Mudhori'",
+                indo: "Lengkapilah kalimat fi'il mudhori' berikut dengan kata kerja yang tepat!",
+                arab: "هُوَ .... كُرَةَ الْقَدَمِ فِي الْمَلْعَبِ",
+                options: [
+                    { text: "تَلْعَبُ", isArab: true },
+                    { text: "يَلْعَبُ", isArab: true },
+                    { text: "أَلْعَبُ", isArab: true },
+                    { text: "تَلْعَبِينَ", isArab: true }
+                ],
+                correct: 1,
+                explanation: "Untuk dhomir <span class='arab-inline'>هُوَ</span> (dia laki-laki), fi'il mudhori' diawali huruf <span class='arab-inline'>يَ</span>, sehingga menjadi <span class='arab-inline'>يَلْعَبُ</span> (dia laki-laki sedang bermain)."
+            },
+            {
+                id: 23,
+                level: "Menengah",
+                topic: "Fi'il Madhi & Mudhori'",
+                indo: "Lengkapilah kalimat berikut untuk dhomir <span class='arab-inline'>هِيَ</span> (dia perempuan)!",
+                arab: "هِيَ .... السِّبَاحَةَ فِي الْمَسْبَحِ",
+                options: [
+                    { text: "يُحِبُّ", isArab: true },
+                    { text: "أُحِبُّ", isArab: true },
+                    { text: "تُحِبُّ", isArab: true },
+                    { text: "نُحِبُّ", isArab: true }
+                ],
+                correct: 2,
+                explanation: "Untuk dhomir <span class='arab-inline'>هِيَ</span> (dia perempuan), fi'il mudhori' diawali huruf <span class='arab-inline'>تُـ / تَـ</span>, yaitu <span class='arab-inline'>تُحِبُّ</span> (dia perempuan suka)."
+            },
+            {
+                id: 24,
+                level: "Menengah",
+                topic: "Fi'il Madhi & Mudhori'",
+                indo: "Jika subjeknya adalah <span class='arab-inline'>أَنْتَ</span> (kamu laki-laki), maka kata kerja yang tepat adalah ....",
+                arab: "أَنْتَ .... الدَّرَّاجَةَ",
+                options: [
+                    { text: "أَرْكَبُ", isArab: true },
+                    { text: "يَرْكَبُ", isArab: true },
+                    { text: "تَرْكَبُ", isArab: true },
+                    { text: "تَرْكَبِينَ", isArab: true }
+                ],
+                correct: 2,
+                explanation: "Untuk <span class='arab-inline'>أَنْتَ</span> (kamu laki-laki), fi'il mudhori' diawali <span class='arab-inline'>تَ</span> tanpa tambahan di belakang, yaitu <span class='arab-inline'>تَرْكَبُ</span>."
+            },
+            {
+                id: 25,
+                level: "Menengah",
+                topic: "Fi'il Madhi & Mudhori'",
+                indo: "Perhatikan dhomir <span class='arab-inline'>أَنْتِ</span> (kamu perempuan). Fi'il mudhori' yang sesuai adalah ....",
+                arab: "أَنْتِ .... إِلَى الْمَدْرَسَةِ",
+                options: [
+                    { text: "تَذْهَبِينَ", isArab: true },
+                    { text: "تَذْهَبُ", isArab: true },
+                    { text: "يَذْهَبُ", isArab: true },
+                    { text: "أَذْهَبُ", isArab: true }
+                ],
+                correct: 0,
+                explanation: "Untuk <span class='arab-inline'>أَنْتِ</span> (kamu perempuan), fi'il mudhori' diawali <span class='arab-inline'>تَ</span> dan diakhiri <span class='arab-inline'>ـِينَ</span>, menjadi <span class='arab-inline'>تَذْهَبِينَ</span>."
+            },
+            {
+                id: 26,
+                level: "Menengah",
+                topic: "Tanya Jawab Transportasi",
+                indo: "Perhatikan percakapan singkat berikut! Jawaban yang paling tepat adalah ....",
+                arab: "عَلِيٌّ : مَاذَا تَرْكَبُ يَا حَسَنُ؟\nحَسَنٌ : ....",
+                options: [
+                    { text: "أَرْكَبُ الدَّرَّاجَةَ", isArab: true },
+                    { text: "يَرْكَبُ الدَّرَّاجَةَ", isArab: true },
+                    { text: "تَرْكَبُ الدَّرَّاجَةَ", isArab: true },
+                    { text: "رَكِبَتْ الدَّرَّاجَةَ", isArab: true }
+                ],
+                correct: 0,
+                explanation: "Pertanyaan ditujukan kepada kamu (<span class='arab-inline'>تَرْكَبُ</span>), maka Hasan menjawab dengan kata ganti <strong>Saya</strong> (<span class='arab-inline'>أَرْكَبُ الدَّرَّاجَةَ</span> = Saya naik sepeda)."
+            },
+            {
+                id: 27,
+                level: "Menengah",
+                topic: "Tanya Jawab Transportasi",
+                indo: "Arti dari kalimat di bawah ini adalah ....",
+                arab: "أَذْهَبُ إِلَى الْمَدْرَسَةِ بِالْحَافِلَةِ",
+                options: [
+                    { text: "Saya pergi ke sekolah naik sepeda", isArab: false },
+                    { text: "Saya pergi ke sekolah naik bus", isArab: false },
+                    { text: "Dia pergi ke sekolah naik mobil", isArab: false },
+                    { text: "Kamu pergi ke pasar naik kereta", isArab: false }
+                ],
+                correct: 1,
+                explanation: "<span class='arab-inline'>أَذْهَبُ</span> = Saya pergi, <span class='arab-inline'>إِلَى الْمَدْرَسَةِ</span> = ke sekolah, <span class='arab-inline'>بِالْحَافِلَةِ</span> = dengan/naik bus."
+            },
+            {
+                id: 28,
+                level: "Menengah",
+                topic: "Alat Transportasi",
+                indo: "Ayah pergi ke pulau Bali menaiki <span class='arab-inline'>الطَّائِرَةُ</span>. Arti kalimat tersebut adalah ayah naik ....",
+                arab: "",
+                options: [
+                    { text: "Kapal laut", isArab: false },
+                    { text: "Kereta api", isArab: false },
+                    { text: "Pesawat terbang", isArab: false },
+                    { text: "Bus", isArab: false }
+                ],
+                correct: 2,
+                explanation: "<span class='arab-inline'>الطَّائِرَةُ</span> artinya Pesawat terbang. Untuk bepergian antar pulau lewat udara menggunakan pesawat terbang."
+            },
+            {
+                id: 29,
+                level: "Menengah",
+                topic: "Kosakata Olahraga",
+                indo: "Arti dari kalimat <span class='arab-inline'>أُحِبُّ كُرَةَ الطَّائِرَةِ</span> adalah ....",
+                arab: "",
+                options: [
+                    { text: "Saya suka bermain bola voli", isArab: false },
+                    { text: "Saya suka bermain tenis meja", isArab: false },
+                    { text: "Dia suka bermain bola basket", isArab: false },
+                    { text: "Kamu suka olahraga lari", isArab: false }
+                ],
+                correct: 0,
+                explanation: "<span class='arab-inline'>أُحِبُّ</span> = Saya suka, dan <span class='arab-inline'>كُرَةُ الطَّائِرَةِ</span> = Bola voli."
+            },
+            {
+                id: 30,
+                level: "Menengah",
+                topic: "Fi'il Madhi & Mudhori'",
+                indo: "Pilihlah bentuk <strong>Fi'il Madhi</strong> yang tepat untuk kalimat berikut!",
+                arab: "فَاطِمَةُ .... إِلَى السُّوقِ أَمْسِ",
+                options: [
+                    { text: "ذَهَبَ", isArab: true },
+                    { text: "ذَهَبَتْ", isArab: true },
+                    { text: "تَذْهَبُ", isArab: true },
+                    { text: "ذَهَبْتُ", isArab: true }
+                ],
+                correct: 1,
+                explanation: "Kata <span class='arab-inline'>أَمْسِ</span> artinya kemarin (lampau/Fi'il Madhi). Karena subjeknya Fatimah (perempuan), maka Fi'il Madhi-nya ditambah ta ta'nits sukun (<span class='arab-inline'>تْ</span>) menjadi <span class='arab-inline'>ذَهَبَتْ</span>."
+            },
+            {
+                id: 31,
+                level: "Menengah",
+                topic: "Fi'il Madhi & Mudhori'",
+                indo: "Lengkapilah kalimat bentuk lampau (Fi'il Madhi) berikut ini!",
+                arab: "أَنَا .... الْقِطَارَ فِي الْعُطْلَةِ الْمَاضِيَةِ",
+                options: [
+                    { text: "رَكِبْتُ", isArab: true },
+                    { text: "رَكِبَ", isArab: true },
+                    { text: "رَكِبَتْ", isArab: true },
+                    { text: "أَرْكَبُ", isArab: true }
+                ],
+                correct: 0,
+                explanation: "Untuk dhomir <span class='arab-inline'>أَنَا</span> pada Fi'il Madhi, huruf terakhirnya ditambah <span class='arab-inline'>تُ</span> (tu), sehingga <span class='arab-inline'>رَكِبَ</span> menjadi <span class='arab-inline'>رَكِبْتُ</span> (saya telah naik)."
+            },
+            {
+                id: 32,
+                level: "Menengah",
+                topic: "Tanya Jawab Transportasi",
+                indo: "Perhatikan harakat akhir kata setelah kata kerja <span class='arab-inline'>أَرْكَبُ</span>! Penulisan yang benar adalah ....",
+                arab: "أَرْكَبُ ....",
+                options: [
+                    { text: "السَّيَّارَةُ", isArab: true },
+                    { text: "السَّيَّارَةِ", isArab: true },
+                    { text: "السَّيَّارَةَ", isArab: true },
+                    { text: "السَّيَّارَةْ", isArab: true }
+                ],
+                correct: 2,
+                explanation: "Kata benda yang menjadi objek (maf'ul bih) setelah kata kerja <span class='arab-inline'>أَرْكَبُ</span> berharakat fathah di akhir, yaitu <span class='arab-inline'>السَّيَّارَةَ</span>."
+            },
+            {
+                id: 33,
+                level: "Menengah",
+                topic: "Tanya Jawab Transportasi",
+                indo: "Jika kata benda didahului huruf <span class='arab-inline'>بِـ</span> (dengan/naik), maka harakat akhirnya menjadi kasrah. Manakah penulisan yang benar?",
+                arab: "",
+                options: [
+                    { text: "بِالدَّرَّاجَةِ", isArab: true },
+                    { text: "بِالدَّرَّاجَةُ", isArab: true },
+                    { text: "بِالدَّرَّاجَةَ", isArab: true },
+                    { text: "بِالدَّرَّاجَةْ", isArab: true }
+                ],
+                correct: 0,
+                explanation: "Huruf <span class='arab-inline'>بِـ</span> adalah huruf jar, sehingga membuat kata benda setelahnya berharakat kasrah: <span class='arab-inline'>بِالدَّرَّاجَةِ</span>."
+            },
+            {
+                id: 34,
+                level: "Menengah",
+                topic: "Kosakata Olahraga",
+                indo: "Olahraga yang dilakukan dengan mengayuh sepeda dalam bahasa Arab adalah ....",
+                arab: "",
+                options: [
+                    { text: "السِّبَاحَةُ", isArab: true },
+                    { text: "رُكُوبُ الدَّرَّاجَةِ", isArab: true },
+                    { text: "الْجَرْيُ", isArab: true },
+                    { text: "كُرَةُ الطَّاوِلَةِ", isArab: true }
+                ],
+                correct: 1,
+                explanation: "<span class='arab-inline'>رُكُوبُ الدَّرَّاجَةِ</span> (rukuubud darraajati) artinya <strong>bersepeda / mengendarai sepeda</strong>."
+            },
+            {
+                id: 35,
+                level: "Menengah",
+                topic: "Tanya Jawab Transportasi",
+                indo: "Pertanyaan yang tepat untuk jawaban <span class='arab-inline'>يَرْكَبُ أَبِي السَّيَّارَةَ</span> (Ayahku naik mobil) adalah ....",
+                arab: "",
+                options: [
+                    { text: "مَاذَا تَرْكَبُ؟", isArab: true },
+                    { text: "مَاذَا يَرْكَبُ أَبُوكَ؟", isArab: true },
+                    { text: "مَاذَا تَرْكَبِينَ؟", isArab: true },
+                    { text: "أَيْنَ السَّيَّارَةُ؟", isArab: true }
+                ],
+                correct: 1,
+                explanation: "Karena jawabannya menceritakan ayahmu (<span class='arab-inline'>يَرْكَبُ أَبِي</span>), maka pertanyaannya menggunakan <span class='arab-inline'>مَاذَا يَرْكَبُ أَبُوكَ؟</span> (Apa yang dikendarai ayahmu?)."
+            },
+
+            // ================= BAGIAN 3: LEVEL SULIT / HOTS (SOAL 36 - 50) =================
+            {
+                id: 36,
+                level: "Sulit",
+                topic: "Menyusun Kata Acak",
+                indo: "Susunlah kata-kata acak berikut menjadi kalimat bahasa Arab yang benar!\n<span class='text-indigo-700 font-semibold'>(1) السَّيَّارَةَ — (2) أَرْكَبُ — (3) أَنَا</span>",
+                arab: "",
+                options: [
+                    { text: "أَرْكَبُ السَّيَّارَةَ أَنَا", isArab: true },
+                    { text: "السَّيَّارَةَ أَنَا أَرْكَبُ", isArab: true },
+                    { text: "أَنَا أَرْكَبُ السَّيَّارَةَ", isArab: true },
+                    { text: "أَنَا السَّيَّارَةَ أَرْكَبُ", isArab: true }
+                ],
+                correct: 2,
+                explanation: "Susunan kalimat jumlah ismiyyah yang benar adalah Subjek + Kata Kerja + Objek: <span class='arab-inline'>أَنَا أَرْكَبُ السَّيَّارَةَ</span> (Saya mengendarai mobil)."
+            },
+            {
+                id: 37,
+                level: "Sulit",
+                topic: "Menyusun Kata Acak",
+                indo: "Susunlah kata-kata berikut menjadi kalimat yang sempurna!\n<span class='text-indigo-700 font-semibold'>بِالدَّرَّاجَةِ — إِلَى — أَذْهَبُ — الْمَدْرَسَةِ</span>",
+                arab: "",
+                options: [
+                    { text: "أَذْهَبُ إِلَى الْمَدْرَسَةِ بِالدَّرَّاجَةِ", isArab: true },
+                    { text: "إِلَى الْمَدْرَسَةِ بِالدَّرَّاجَةِ أَذْهَبُ", isArab: true },
+                    { text: "بِالدَّرَّاجَةِ الْمَدْرَسَةِ إِلَى أَذْهَبُ", isArab: true },
+                    { text: "الْمَدْرَسَةِ أَذْهَبُ إِلَى بِالدَّرَّاجَةِ", isArab: true }
+                ],
+                correct: 0,
+                explanation: "Urutan yang tepat: <span class='arab-inline'>أَذْهَبُ إِلَى الْمَدْرَسَةِ بِالدَّرَّاجَةِ</span> (Saya pergi ke sekolah dengan naik sepeda)."
+            },
+            {
+                id: 38,
+                level: "Sulit",
+                topic: "Menyusun Kata Acak",
+                indo: "Susunlah kata acak berikut menjadi kalimat tanya yang benar!\n<span class='text-indigo-700 font-semibold'>تَرْكَبُ — يَا — مَاذَا — عُمَرُ ؟</span>",
+                arab: "",
+                options: [
+                    { text: "تَرْكَبُ مَاذَا يَا عُمَرُ؟", isArab: true },
+                    { text: "مَاذَا تَرْكَبُ يَا عُمَرُ؟", isArab: true },
+                    { text: "يَا عُمَرُ تَرْكَبُ مَاذَا؟", isArab: true },
+                    { text: "مَاذَا يَا عُمَرُ تَرْكَبُ؟", isArab: true }
+                ],
+                correct: 1,
+                explanation: "Kata tanya <span class='arab-inline'>مَاذَا</span> selalu diletakkan di awal kalimat tanya: <span class='arab-inline'>مَاذَا تَرْكَبُ يَا عُمَرُ؟</span> (Apa yang kamu kendarai wahai Umar?)."
+            },
+            {
+                id: 39,
+                level: "Sulit",
+                topic: "Menyusun Kata Acak",
+                indo: "Susunlah kata-kata berikut menjadi kalimat yang benar!\n<span class='text-indigo-700 font-semibold'>كُرَةَ — يَلْعَبُ — الْقَدَمِ — أَحْمَدُ — الْمَلْعَبِ — فِي</span>",
+                arab: "",
+                options: [
+                    { text: "أَحْمَدُ كُرَةَ الْقَدَمِ يَلْعَبُ فِي الْمَلْعَبِ", isArab: true },
+                    { text: "يَلْعَبُ أَحْمَدُ كُرَةَ الْقَدَمِ فِي الْمَلْعَبِ", isArab: true },
+                    { text: "فِي الْمَلْعَبِ كُرَةَ الْقَدَمِ أَحْمَدُ يَلْعَبُ", isArab: true },
+                    { text: "كُرَةَ الْقَدَمِ يَلْعَبُ أَحْمَدُ فِي الْمَلْعَبِ", isArab: true }
+                ],
+                correct: 1,
+                explanation: "Susunan kalimat fi'liyyah yang benar (Fi'il + Fa'il + Maf'ul bih + Keterangan tempat): <span class='arab-inline'>يَلْعَبُ أَحْمَدُ كُرَةَ الْقَدَمِ فِي الْمَلْعَبِ</span> (Ahmad bermain sepak bola di lapangan)."
+            },
+            {
+                id: 40,
+                level: "Sulit",
+                topic: "Menyusun Kata Acak",
+                indo: "Susunlah kata-kata berikut menjadi kalimat yang tepat!\n<span class='text-indigo-700 font-semibold'>الرِّيشَةِ — هِيَ — كُرَةَ — تُحِبُّ</span>",
+                arab: "",
+                options: [
+                    { text: "هِيَ تُحِبُّ كُرَةَ الرِّيشَةِ", isArab: true },
+                    { text: "تُحِبُّ كُرَةَ هِيَ الرِّيشَةِ", isArab: true },
+                    { text: "كُرَةَ الرِّيشَةِ تُحِبُّ هِيَ", isArab: true },
+                    { text: "هِيَ كُرَةَ الرِّيشَةِ تُحِبُّ", isArab: true }
+                ],
+                correct: 0,
+                explanation: "Susunan yang benar adalah: <span class='arab-inline'>هِيَ تُحِبُّ كُرَةَ الرِّيشَةِ</span> (Dia perempuan suka bulu tangkis)."
+            },
+            {
+                id: 41,
+                level: "Sulit",
+                topic: "Fi'il Madhi & Mudhori'",
+                indo: "Ubahlah kalimat <strong>Fi'il Madhi</strong> di bawah ini menjadi bentuk <strong>Fi'il Mudhori'</strong>!",
+                arab: "ذَهَبَ عَلِيٌّ إِلَى الْمَدْرَسَةِ",
+                options: [
+                    { text: "تَذْهَبُ عَلِيٌّ إِلَى الْمَدْرَسَةِ", isArab: true },
+                    { text: "أَذْهَبُ عَلِيٌّ إِلَى الْمَدْرَسَةِ", isArab: true },
+                    { text: "يَذْهَبُ عَلِيٌّ إِلَى الْمَدْرَسَةِ", isArab: true },
+                    { text: "ذَهَبَتْ عَلِيٌّ إِلَى الْمَدْرَسَةِ", isArab: true }
+                ],
+                correct: 2,
+                explanation: "Fi'il Madhi <span class='arab-inline'>ذَهَبَ</span> (untuk laki-laki tunggal / Ali) jika diubah menjadi Fi'il Mudhori' menjadi <span class='arab-inline'>يَذْهَبُ</span>."
+            },
+            {
+                id: 42,
+                level: "Sulit",
+                topic: "Fi'il Madhi & Mudhori'",
+                indo: "Ubahlah kalimat <strong>Fi'il Mudhori'</strong> berikut menjadi bentuk <strong>Fi'il Madhi</strong>!",
+                arab: "تَرْكَبُ عَائِشَةُ الْحَافِلَةَ",
+                options: [
+                    { text: "رَكِبَ عَائِشَةُ الْحَافِلَةَ", isArab: true },
+                    { text: "رَكِبَتْ عَائِشَةُ الْحَافِلَةَ", isArab: true },
+                    { text: "رَكِبْتُ عَائِشَةُ الْحَافِلَةَ", isArab: true },
+                    { text: "يَرْكَبُ عَائِشَةُ الْحَافِلَةَ", isArab: true }
+                ],
+                correct: 1,
+                explanation: "Subjeknya adalah Aisyah (perempuan). Bentuk Fi'il Madhi untuk perempuan tunggal diberi akhiran <span class='arab-inline'>تْ</span> sehingga <span class='arab-inline'>تَرْكَبُ</span> menjadi <span class='arab-inline'>رَكِبَتْ</span>."
+            },
+            {
+                id: 43,
+                level: "Sulit",
+                topic: "Penggunaan Dhomir",
+                indo: "Perhatikan kalimat berikut: <span class='arab-inline'>هُوَ يَرْكَبُ الْقِطَارَ</span>. Jika dhomir <span class='arab-inline'>هُوَ</span> diganti menjadi <span class='arab-inline'>أَنَا</span>, maka kalimatnya menjadi ....",
+                arab: "",
+                options: [
+                    { text: "أَنَا تَرْكَبُ الْقِطَارَ", isArab: true },
+                    { text: "أَنَا يَرْكَبُ الْقِطَارَ", isArab: true },
+                    { text: "أَنَا أَرْكَبُ الْقِطَارَ", isArab: true },
+                    { text: "أَنَا نَرْكَبُ الْقِطَارَ", isArab: true }
+                ],
+                correct: 2,
+                explanation: "Jika dhomir berubah menjadi <span class='arab-inline'>أَنَا</span>, maka kata kerjanya juga ikut menyesuaikan awalan <span class='arab-inline'>أَ</span> menjadi <span class='arab-inline'>أَنَا أَرْكَبُ الْقِطَارَ</span>."
+            },
+            {
+                id: 44,
+                level: "Sulit",
+                topic: "Penggunaan Dhomir",
+                indo: "Perhatikan kalimat: <span class='arab-inline'>أَنْتَ تَلْعَبُ كُرَةَ السَّلَّةِ</span>. Jika dhomir <span class='arab-inline'>أَنْتَ</span> diganti menjadi <span class='arab-inline'>أَنْتِ</span> (kamu perempuan), kalimatnya menjadi ....",
+                arab: "",
+                options: [
+                    { text: "أَنْتِ تَلْعَبِينَ كُرَةَ السَّلَّةِ", isArab: true },
+                    { text: "أَنْتِ يَلْعَبُ كُرَةَ السَّلَّةِ", isArab: true },
+                    { text: "أَنْتِ أَلْعَبُ كُرَةَ السَّلَّةِ", isArab: true },
+                    { text: "أَنْتِ تَلْعَبُ كُرَةَ السَّلَّةِ", isArab: true }
+                ],
+                correct: 0,
+                explanation: "Dhomir <span class='arab-inline'>أَنْتِ</span> (kamu perempuan) memiliki akhiran <span class='arab-inline'>ـِينَ</span> pada fi'il mudhori'-nya: <span class='arab-inline'>أَنْتِ تَلْعَبِينَ كُرَةَ السَّلَّةِ</span>."
+            },
+            {
+                id: 45,
+                level: "Sulit",
+                topic: "Tanya Jawab Transportasi",
+                indo: "Terjemahkan kalimat berikut ke dalam bahasa Arab yang baik dan benar:\n<strong>\"Kamu (perempuan) naik kereta api ke Jakarta\"</strong>",
+                arab: "",
+                options: [
+                    { text: "أَنْتَ تَرْكَبُ الْقِطَارَ إِلَى جَاكَرْتَا", isArab: true },
+                    { text: "أَنْتِ تَرْكَبِينَ الْقِطَارَ إِلَى جَاكَرْتَا", isArab: true },
+                    { text: "هِيَ تَرْكَبُ الْقِطَارَ إِلَى جَاكَرْتَا", isArab: true },
+                    { text: "أَنَا أَرْكَبُ الْقِطَارَ إِلَى جَاكَرْتَا", isArab: true }
+                ],
+                correct: 1,
+                explanation: "Kamu (perempuan) = <span class='arab-inline'>أَنْتِ</span>, naik (untuk anti) = <span class='arab-inline'>تَرْكَبِينَ</span>, kereta api = <span class='arab-inline'>الْقِطَارَ</span>, ke Jakarta = <span class='arab-inline'>إِلَى جَاكَرْتَا</span>."
+            },
+            {
+                id: 46,
+                level: "Sulit",
+                topic: "Kosakata Olahraga",
+                indo: "Perhatikan kalimat berikut dan temukan kesalahan kosakatanya:\n<span class='arab-inline'>يَلْعَبُ زَيْدٌ السِّبَاحَةَ فِي الْمَسْبَحِ</span>\nKata <span class='arab-inline'>السِّبَاحَةَ</span> artinya ....",
+                arab: "",
+                options: [
+                    { text: "Lari di lapangan", isArab: false },
+                    { text: "Berenang di kolam renang", isArab: false },
+                    { text: "Bersepeda di jalan", isArab: false },
+                    { text: "Bola voli di sekolah", isArab: false }
+                ],
+                correct: 1,
+                explanation: "<span class='arab-inline'>السِّبَاحَةَ</span> = renang, dan <span class='arab-inline'>فِي الْمَسْبَحِ</span> = di kolam renang."
+            },
+            {
+                id: 47,
+                level: "Sulit",
+                topic: "Tanya Jawab Transportasi",
+                indo: "Berdasarkan teks di atas, bagaimana cara Hasan pergi ke sekolah?",
+                passage: "اسْمِي حَسَنٌ. أَنَا تِلْمِيذٌ فِي الصَّفِّ الرَّابِعِ. أَذْهَبُ إِلَى الْمَدْرَسَةِ كُلَّ يَوْمٍ بِالدَّرَّاجَةِ. أَمَّا أَبِي فَيَذْهَبُ إِلَى الْمَكْتَبِ بِالسَّيَّارَةِ.",
+                arab: "كَيْفَ يَذْهَبُ حَسَنٌ إِلَى الْمَدْرَسَةِ؟",
+                options: [
+                    { text: "يَذْهَبُ بِالسَّيَّارَةِ", isArab: true },
+                    { text: "يَذْهَبُ بِالْحَافِلَةِ", isArab: true },
+                    { text: "يَذْهَبُ بِالدَّرَّاجَةِ", isArab: true },
+                    { text: "يَذْهَبُ بِالْقِطَارِ", isArab: true }
+                ],
+                correct: 2,
+                explanation: "Pada teks tertulis: <span class='arab-inline'>أَذْهَبُ إِلَى الْمَدْرَسَةِ كُلَّ يَوْمٍ بِالدَّرَّاجَةِ</span> (Saya pergi ke sekolah setiap hari dengan sepeda)."
+            },
+            {
+                id: 48,
+                level: "Sulit",
+                topic: "Tanya Jawab Transportasi",
+                indo: "Masih berdasarkan teks yang sama, apa yang dikendarai ayah Hasan saat pergi ke kantor?",
+                passage: "اسْمِي حَسَنٌ. أَنَا تِلْمِيذٌ فِي الصَّفِّ الرَّابِعِ. أَذْهَبُ إِلَى الْمَدْرَسَةِ كُلَّ يَوْمٍ بِالدَّرَّاجَةِ. أَمَّا أَبِي فَيَذْهَبُ إِلَى الْمَكْتَبِ بِالسَّيَّارَةِ.",
+                arab: "مَاذَا يَرْكَبُ أَبُو حَسَنٍ إِلَى الْمَكْتَبِ؟",
+                options: [
+                    { text: "يَرْكَبُ الدَّرَّاجَةَ", isArab: true },
+                    { text: "يَرْكَبُ السَّيَّارَةَ", isArab: true },
+                    { text: "يَرْكَبُ الطَّائِرَةَ", isArab: true },
+                    { text: "يَرْكَبُ السَّفِينَةَ", isArab: true }
+                ],
+                correct: 1,
+                explanation: "Pada akhir teks disebutkan: <span class='arab-inline'>أَمَّا أَبِي فَيَذْهَبُ إِلَى الْمَكْتَبِ بِالسَّيَّارَةِ</span> (Adapun ayahku pergi ke kantor naik mobil)."
+            },
+            {
+                id: 49,
+                level: "Sulit",
+                topic: "Kosakata Olahraga",
+                indo: "Bacalah teks singkat berikut! Olahraga apa yang disukai oleh Zainab?",
+                passage: "يُحِبُّ خَالِدٌ كُرَةَ الْقَدَمِ، وَيَلْعَبُهَا فِي الْمَلْعَبِ. وَأُخْتُهُ زَيْنَبُ تُحِبُّ كُرَةَ الرِّيشَةِ، وَتَلْعَبُهَا مَعَ صَدِيقَتِهَا.",
+                arab: "مَا الرِّيَاضَةُ الَّتِي تُحِبُّهَا زَيْنَبُ؟",
+                options: [
+                    { text: "كُرَةُ الْقَدَمِ", isArab: true },
+                    { text: "كُرَةُ السَّلَّةِ", isArab: true },
+                    { text: "كُرَةُ الرِّيشَةِ", isArab: true },
+                    { text: "السِّبَاحَةُ", isArab: true }
+                ],
+                correct: 2,
+                explanation: "Pada teks tertulis <span class='arab-inline'>وَأُخْتُهُ زَيْنَبُ تُحِبُّ كُرَةَ الرِّيشَةِ</span> (Dan saudarinya Zainab suka bulu tangkis)."
+            },
+            {
+                id: 50,
+                level: "Sulit",
+                topic: "Menyusun Kata Acak",
+                indo: "Soal Tantangan Terakhir! Susunlah potongan kata berikut menjadi kalimat yang paling tepat dan lengkap:\n<span class='text-indigo-700 font-semibold'>الْقِطَارَ — أَمْسِ — رَكِبْتُ — سُورَابَايَا — إِلَى</span>",
+                arab: "",
+                options: [
+                    { text: "رَكِبْتُ الْقِطَارَ إِلَى سُورَابَايَا أَمْسِ", isArab: true },
+                    { text: "إِلَى سُورَابَايَا رَكِبْتُ أَمْسِ الْقِطَارَ", isArab: true },
+                    { text: "الْقِطَارَ رَكِبْتُ أَمْسِ إِلَى سُورَابَايَا", isArab: true },
+                    { text: "أَمْسِ إِلَى الْقِطَارَ سُورَابَايَا رَكِبْتُ", isArab: true }
+                ],
+                correct: 0,
+                explanation: "Susunan yang paling tepat dan sesuai kaidah bahasa Arab adalah: <span class='arab-inline'>رَكِبْتُ الْقِطَارَ إِلَى سُورَابَايَا أَمْسِ</span> (Saya telah naik kereta api ke Surabaya kemarin). Selamat, kamu berhasil menyelesaikan seluruh soal!"
+            }
+        ];
+
+        // ============================================================================
+        // STATE APLIKASI
+        // ============================================================================
+        let selectedMode = 'all';
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = {}; // key: question.id, value: selectedOptionIndex
+        let studentName = '';
+        let isReviewMode = false;
+
+        // ============================================================================
+        // FUNGSI NAVIGASI & INISIALISASI
+        // ============================================================================
+        function selectMode(mode) {
+            selectedMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                if (btn.dataset.mode === mode) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-indigo-600', 'bg-indigo-50/70');
+                } else {
+                    btn.classList.add('border-slate-200', 'bg-white');
+                    btn.classList.remove('border-indigo-600', 'bg-indigo-50/70');
+                }
+            });
+        }
+
+        function startQuiz() {
+            studentName = document.getElementById('student-name').value.trim();
+            isReviewMode = false;
+            userAnswers = {};
+            currentIndex = 0;
+
+            if (selectedMode === 'easy') {
+                activeQuestions = ALL_QUESTIONS.filter(q => q.level === 'Mudah');
+            } else if (selectedMode === 'medium') {
+                activeQuestions = ALL_QUESTIONS.filter(q => q.level === 'Menengah');
+            } else if (selectedMode === 'hard') {
+                activeQuestions = ALL_QUESTIONS.filter(q => q.level === 'Sulit');
+            } else {
+                activeQuestions = [...ALL_QUESTIONS];
+            }
+
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================================
+        // RENDER SOAL & INTERAKSI JAWABAN
+        // ============================================================================
+        function renderQuestion() {
+            const q = activeQuestions[currentIndex];
+            const total = activeQuestions.length;
+            const answeredCount = Object.keys(userAnswers).length;
+            const hasAnswered = userAnswers.hasOwnProperty(q.id);
+            const selectedOpt = userAnswers[q.id];
+
+            // Header Info
+            document.getElementById('q-counter').textContent = `Soal ${currentIndex + 1} / ${total}`;
+            document.getElementById('q-topic').textContent = `📚 Topik: ${q.topic}`;
+            document.getElementById('q-answered-count').textContent = `Terjawab: ${answeredCount}/${total}`;
+
+            // Badge Level
+            const badge = document.getElementById('q-level-badge');
+            badge.textContent = q.level;
+            badge.className = 'font-extrabold text-xs px-2.5 py-1 rounded-xl ';
+            if (q.level === 'Mudah') {
+                badge.classList.add('bg-emerald-100', 'text-emerald-700');
+            } else if (q.level === 'Menengah') {
+                badge.classList.add('bg-amber-100', 'text-amber-700');
+            } else {
+                badge.classList.add('bg-rose-100', 'text-rose-700');
+            }
+
+            // Progress Bar & Skor Live
+            const progressPct = Math.round(((currentIndex + 1) / total) * 100);
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            updateLiveScore();
+
+            // Teks Cerita / Passage (Jika ada)
+            const passageBox = document.getElementById('passage-box');
+            if (q.passage) {
+                passageBox.classList.remove('hidden');
+                document.getElementById('passage-text').textContent = q.passage;
+            } else {
+                passageBox.classList.add('hidden');
+            }
+
+            // Teks Pertanyaan Indonesia & Arab
+            document.getElementById('question-indo').innerHTML = q.indo;
+            const arabWrap = document.getElementById('question-arab-wrap');
+            if (q.arab && q.arab.trim() !== '') {
+                arabWrap.classList.remove('hidden');
+                document.getElementById('question-arab').innerText = q.arab;
+            } else {
+                arabWrap.classList.add('hidden');
+            }
+
+            // Render Pilihan A, B, C, D
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                
+                let baseStyle = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 group ';
+                let badgeStyle = 'w-9 h-9 rounded-xl font-extrabold text-sm flex items-center justify-center shrink-0 transition ';
+
+                if (!hasAnswered) {
+                    baseStyle += 'border-slate-200 bg-white hover:border-indigo-500 hover:bg-indigo-50/40 active:scale-[0.99] cursor-pointer';
+                    badgeStyle += 'bg-slate-100 text-slate-700 group-hover:bg-indigo-600 group-hover:text-white';
+                } else {
+                    btn.disabled = true;
+                    if (idx === q.correct) {
+                        baseStyle += 'border-emerald-500 bg-emerald-50/90 text-emerald-950 shadow-xs';
+                        badgeStyle += 'bg-emerald-500 text-white';
+                    } else if (idx === selectedOpt && idx !== q.correct) {
+                        baseStyle += 'border-rose-500 bg-rose-50/90 text-rose-950';
+                        badgeStyle += 'bg-rose-500 text-white';
+                    } else {
+                        baseStyle += 'border-slate-100 bg-slate-50/60 text-slate-400 opacity-75';
+                        badgeStyle += 'bg-slate-200 text-slate-500';
+                    }
+                }
+
+                btn.className = baseStyle;
+                btn.onclick = () => handleAnswer(idx);
+
+                const textClass = opt.isArab 
+                    ? 'arab-option font-bold flex-1 text-right pr-2' 
+                    : 'font-bold text-sm sm:text-base flex-1';
+
+                let statusIcon = '';
+                if (hasAnswered) {
+                    if (idx === q.correct) statusIcon = '<span class="text-xl shrink-0">✅</span>';
+                    else if (idx === selectedOpt) statusIcon = '<span class="text-xl shrink-0">❌</span>';
+                }
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3 w-full">
+                        <span class="${badgeStyle}">${letters[idx]}</span>
+                        <span class="${textClass}">${opt.text}</span>
+                        ${statusIcon}
+                    </div>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Kotak Pembahasan
+            const feedbackBox = document.getElementById('feedback-box');
+            if (hasAnswered) {
+                const isCorrect = selectedOpt === q.correct;
+                feedbackBox.classList.remove('hidden', 'border-emerald-300', 'bg-emerald-50', 'border-rose-300', 'bg-rose-50');
+                if (isCorrect) {
+                    feedbackBox.classList.add('border-emerald-300', 'bg-emerald-50');
+                    document.getElementById('feedback-icon').textContent = '🌟';
+                    document.getElementById('feedback-title').textContent = 'Mumtaz! Jawabanmu Benar!';
+                    document.getElementById('feedback-title').className = 'font-extrabold text-base mb-1 text-emerald-800';
+                } else {
+                    feedbackBox.classList.add('border-rose-300', 'bg-rose-50');
+                    document.getElementById('feedback-icon').textContent = '💡';
+                    document.getElementById('feedback-title').textContent = `Kurang Tepat — Jawaban Benar: ${letters[q.correct]}`;
+                    document.getElementById('feedback-title').className = 'font-extrabold text-base mb-1 text-rose-800';
+                }
+                document.getElementById('feedback-explanation').innerHTML = q.explanation;
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            // Tombol Navigasi Bawah
+            document.getElementById('btn-prev').disabled = (currentIndex === 0);
+            const btnNextText = document.getElementById('btn-next-text');
+            if (currentIndex === total - 1) {
+                btnNextText.textContent = isReviewMode ? 'Kembali ke Hasil' : 'Selesai & Lihat Nilai';
+            } else {
+                btnNextText.textContent = 'Selanjutnya';
+            }
+
+            const btnFinishEarly = document.getElementById('btn-finish-early');
+            if (answeredCount > 0 && currentIndex < total - 1 && !isReviewMode) {
+                btnFinishEarly.classList.remove('hidden');
+            } else {
+                btnFinishEarly.classList.add('hidden');
+            }
+
+            // Animasi re-trigger
+            const card = document.getElementById('question-card');
+            card.classList.remove('animate-pop');
+            void card.offsetWidth;
+            card.classList.add('animate-pop');
+        }
+
+        function handleAnswer(optionIndex) {
+            const q = activeQuestions[currentIndex];
+            if (userAnswers.hasOwnProperty(q.id)) return;
+
+            userAnswers[q.id] = optionIndex;
+            renderQuestion();
+        }
+
+        function updateLiveScore() {
+            let correctCount = 0;
+            activeQuestions.forEach(q => {
+                if (userAnswers[q.id] === q.correct) correctCount++;
+            });
+            const score = Math.round((correctCount / activeQuestions.length) * 100);
+            document.getElementById('live-score').textContent = score;
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                if (isReviewMode) {
+                    finishQuiz();
+                } else {
+                    confirmFinish();
+                }
+            }
+        }
+
+        // ============================================================================
+        // MODAL NAVIGASI & KONFIRMASI
+        // ============================================================================
+        function toggleNavModal() {
+            const modal = document.getElementById('nav-modal');
+            if (modal.classList.contains('hidden')) {
+                renderNavGrid();
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function renderNavGrid() {
+            const grid = document.getElementById('nav-grid');
+            grid.innerHTML = '';
+            activeQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = idx + 1;
+                
+                let cls = 'h-10 rounded-xl font-extrabold text-sm transition flex items-center justify-center ';
+                if (idx === currentIndex) {
+                    cls += 'bg-indigo-600 text-white ring-2 ring-indigo-300';
+                } else if (userAnswers.hasOwnProperty(q.id)) {
+                    if (userAnswers[q.id] === q.correct) {
+                        cls += 'bg-emerald-500 text-white';
+                    } else {
+                        cls += 'bg-rose-500 text-white';
+                    }
+                } else {
+                    cls += 'bg-slate-100 hover:bg-slate-200 text-slate-700';
+                }
+                btn.className = cls;
+                btn.onclick = () => {
+                    currentIndex = idx;
+                    toggleNavModal();
+                    renderQuestion();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function confirmFinish() {
+            const unanswered = activeQuestions.length - Object.keys(userAnswers).length;
+            if (unanswered === 0) {
+                finishQuiz();
+                return;
+            }
+            document.getElementById('confirm-text').textContent = 
+                `Kamu masih memiliki ${unanswered} soal yang belum dijawab dari total ${activeQuestions.length} soal. Yakin ingin melihat nilai akhir sekarang?`;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ============================================================================
+        // LAYAR HASIL & EVALUASI KISI-KISI
+        // ============================================================================
+        function finishQuiz() {
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-result').classList.remove('hidden');
+
+            const total = activeQuestions.length;
+            let correct = 0;
+            let wrong = 0;
+
+            // Hitung per topik
+            const topicStats = {};
+
+            activeQuestions.forEach(q => {
+                if (!topicStats[q.topic]) {
+                    topicStats[q.topic] = { total: 0, correct: 0 };
+                }
+                topicStats[q.topic].total++;
+
+                if (userAnswers.hasOwnProperty(q.id)) {
+                    if (userAnswers[q.id] === q.correct) {
+                        correct++;
+                        topicStats[q.topic].correct++;
+                    } else {
+                        wrong++;
+                    }
+                } else {
+                    wrong++;
+                }
+            });
+
+            const finalScore = Math.round((correct / total) * 100);
+
+            // Greeting Nama Siswa
+            const greetingEl = document.getElementById('result-student-greeting');
+            if (studentName) {
+                greetingEl.innerHTML = `Hebat, <strong class="text-indigo-700">${escapeHtml(studentName)}</strong>! Ini hasil latihan ujianmu:`;
+            } else {
+                greetingEl.textContent = 'Hasil latihan ujian Bahasa Arab Kelas 4 SD:';
+            }
+
+            document.getElementById('final-grade').textContent = finalScore;
+            document.getElementById('res-total').textContent = total;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+
+            // Predikat
+            const predEl = document.getElementById('result-predicate');
+            const emojiEl = document.getElementById('result-emoji');
+            if (finalScore >= 90) {
+                emojiEl.textContent = '🏆';
+                predEl.textContent = 'Mumtaz! Sangat Siap Ujian Besok! 🌟';
+            } else if (finalScore >= 75) {
+                emojiEl.textContent = '🎉';
+                predEl.textContent = 'Jayyid Jiddan! Bagus Sekali! 👏';
+            } else if (finalScore >= 60) {
+                emojiEl.textContent = '💪';
+                predEl.textContent = 'Cukup Baik! Ayo Pelajari Pembahasannya!';
+            } else {
+                emojiEl.textContent = '📚';
+                predEl.textContent = 'Semangat Belajar! Coba Ulangi Lagi Ya!';
+            }
+
+            // Render Rincian Per Topik
+            const breakdownEl = document.getElementById('topic-breakdown');
+            breakdownEl.innerHTML = '';
+
+            Object.keys(topicStats).forEach(topic => {
+                const stat = topicStats[topic];
+                const pct = Math.round((stat.correct / stat.total) * 100);
+                let barColor = 'bg-emerald-500';
+                let statusText = 'Sudah Kuasai';
+                let statusColor = 'text-emerald-700 bg-emerald-50';
+
+                if (pct < 60) {
+                    barColor = 'bg-rose-500';
+                    statusText = 'Perlu Diulang';
+                    statusColor = 'text-rose-700 bg-rose-50';
+                } else if (pct < 85) {
+                    barColor = 'bg-amber-500';
+                    statusText = 'Cukup Baik';
+                    statusColor = 'text-amber-700 bg-amber-50';
+                }
+
+                const item = document.createElement('div');
+                item.className = 'bg-slate-50 p-3.5 rounded-2xl border border-slate-200/70';
+                item.innerHTML = `
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-bold text-sm text-slate-800">${topic}</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold px-2 py-0.5 rounded-lg ${statusColor}">${statusText}</span>
+                            <span class="text-xs font-extrabold text-slate-600">${stat.correct}/${stat.total} Benar</span>
+                        </div>
+                    </div>
+                    <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                        <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                    </div>
+                `;
+                breakdownEl.appendChild(item);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function reviewAnswers() {
+            isReviewMode = true;
+            currentIndex = 0;
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetToHome() {
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-start').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================================
+        // FITUR BAGIKAN KE HP LAIN / WHATSAPP (DENGAN FALLBACK CLIPBOARD AMAN)
+        // ============================================================================
+        function shareQuiz() {
+            const url = window.location.href;
+            const shareText = `Assalamu'alaikum! Yuk latihan soal Ujian Bahasa Arab Kelas 4 SD bareng-bareng. Ada 50 soal pilihan ganda lengkap dengan pembahasan dari mudah sampai sulit:\n${url}`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Latihan Ujian Bahasa Arab Kelas 4 SD',
+                    text: shareText,
+                    url: url
+                }).catch(() => {
+                    copyToClipboardFallback(shareText);
+                });
+            } else {
+                copyToClipboardFallback(shareText);
+            }
+        }
+
+        function shareResult() {
+            const score = document.getElementById('final-grade').textContent;
+            const correct = document.getElementById('res-correct').textContent;
+            const total = document.getElementById('res-total').textContent;
+            const nameStr = studentName ? `${studentName} baru` : 'Aku baru';
+            const url = window.location.href;
+
+            const shareText = `Alhamdulillah! ${nameStr} selesai latihan Ujian Bahasa Arab Kelas 4 SD dengan nilai *${score}* (Benar ${correct}/${total} soal)! 🎉\nYuk ikutan belajar juga di sini:\n${url}`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Hasil Latihan Bahasa Arab Kelas 4 SD',
+                    text: shareText,
+                    url: url
+                }).catch(() => {
+                    copyToClipboardFallback(shareText);
+                });
+            } else {
+                copyToClipboardFallback(shareText);
+            }
+        }
+
+        function copyToClipboardFallback(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('📋', 'Link & pesan ajakan belajar berhasil disalin! Siap ditempel ke WhatsApp.');
+            } catch (err) {
+                showToast('ℹ️', 'Silakan salin alamat halaman ini untuk dibagikan ke teman.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(icon, msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-icon').textContent = icon;
+            document.getElementById('toast-message').textContent = msg;
+            box.classList.remove('hidden');
+            setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3500);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
